@@ -1,0 +1,127 @@
+/* GOBBLE RUN — page styling: a dark farmhouse backdrop with a framed,
+   picture-on-the-wall look for the canvas. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #f7e8c9;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #4a2410 0%, rgba(74, 36, 16, 0) 60%),
+    radial-gradient(900px 500px at 85% 110%, #33160a 0%, rgba(51, 22, 10, 0) 55%),
+    linear-gradient(180deg, #1d0f14 0%, #241118 55%, #160a0d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 12px 32px;
+}
+
+.stage {
+  text-align: center;
+  max-width: 1320px;
+  width: 100%;
+}
+.frame {
+  position: relative;
+  display: inline-block;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #6b4423 0%, #4c2c14 45%, #3a200d 100%);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.55),
+    0 4px 14px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(255, 214, 150, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 3px rgba(46, 24, 8, 0.85), inset 0 0 42px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+canvas#game {
+  display: block;
+  width: min(1280px, 94vw);
+  height: auto;
+  border-radius: 8px;
+  background: #2b1626;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+#muteBtn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(60, 32, 10, 0.9);
+  background: rgba(255, 244, 214, 0.92);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+#muteBtn:hover {
+  background: #ffe9ad;
+  transform: scale(1.07);
+}
+
+#muteBtn:active {
+  transform: scale(0.96);
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #d9b98a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 12px 6px 20px;
+  }
+
+  .frame {
+    padding: 8px;
+  }
+
+  .frame::after {
+    inset: 8px;
+  }
+
+  #muteBtn {
+    top: 14px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .hint {
+    font-size: 13px;
+  }
+}
+
